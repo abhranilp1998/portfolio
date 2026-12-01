@@ -1,4 +1,5 @@
 import './expansion.mjs';
+import './liquid-cursor.mjs';
 import{projects}from'./projects.mjs';
 import{filterProjects,composeDraft}from'./utils.mjs';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -6,6 +7,7 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)'),root=document.docum
 const theme=$('#theme-toggle');
 function syncTheme(){theme?.setAttribute('aria-pressed',String(root.dataset.theme==='light'));theme?.setAttribute('aria-label',root.dataset.theme==='light'?'Switch to dark theme':'Switch to light theme');}
 theme?.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light';try{localStorage.setItem('ap-developer-theme',root.dataset.theme)}catch{}syncTheme();});syncTheme();
+const avatar=$('.profile-avatar');avatar?.addEventListener('click',()=>{const active=avatar.classList.toggle('is-code-active');avatar.setAttribute('aria-pressed',String(active));});
 const menu=$('#menu-toggle'),nav=$('#nav');function closeMenu(focus=false){nav?.classList.remove('open');menu?.setAttribute('aria-expanded','false');if(focus)menu?.focus();}
 menu?.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});
 document.addEventListener('click',event=>{if(!event.target.closest('.header'))closeMenu();});
